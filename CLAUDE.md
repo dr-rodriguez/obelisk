@@ -95,3 +95,4 @@ Still to do:
 - Plugins must be installed before build (`npx quartz plugin install`) — CI too.
 - Paths with spaces (`Shattered Obelisk`) need quoting.
 - Upgrading Quartz: `upstream` remote is `jackyzha0/quartz` (branch `v5`); see `docs/cli/upgrade.md`. History here is a snapshot, not a fork, so merges from upstream need care. Avoid touching `quartz/` engine source (except `custom.scss`) — keeps upgrades clean.
+- Windows checkout has `core.filemode=false`: `quartz/bootstrap-cli.mjs` must stay `100755` in git or CI fails with `quartz: Permission denied`. Check with `git ls-files -s quartz/bootstrap-cli.mjs`; fix with `git update-index --chmod=+x`.
