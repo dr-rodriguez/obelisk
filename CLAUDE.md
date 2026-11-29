@@ -72,7 +72,7 @@ Still to do:
 
 ### Upstream workflows in `.github/workflows/`
 
-`ci.yaml`, `deploy-v5.yaml`, `build-preview.yaml`, `deploy-preview.yaml`, `docker-build-push.yaml`, `dependabot-automerge.yaml` are upstream Quartz's own, guarded by `if: github.repository == 'jackyzha0/quartz'` so they no-op here. `.github/dependabot.yml` is not guarded and will open dependency PRs.
+`ci.yaml`, `deploy-v5.yaml`, `build-preview.yaml`, `deploy-preview.yaml`, `docker-build-push.yaml`, `dependabot-automerge.yaml` are upstream Quartz's own, guarded by `if: github.repository == 'jackyzha0/quartz'` so they no-op here. `.github/dependabot.yml` was deliberately removed: its bumps (plugins, TypeScript majors) break the pinned v5 setup. Don't restore it; if an upstream merge brings it back, delete it again.
 
 ## Wiki content conventions (for agent maintaining the content repo)
 
